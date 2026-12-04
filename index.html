@@ -1,144 +1,362 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Rincón de las Esquinas | José Martínez Hernández</title>
-    <link rel="icon" type="image/png" href="logo.png">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4809794293273549"
-     crossorigin="anonymous"></script>
-    <style>
-        :root {
-            --bg-color: #0b0f19;
-            --card-bg: #131c2e;
-            --text-main: #f0f6fc;
-            --text-muted: #8b949e;
-            --accent: #38bdf8;
-            --accent-hover: #0ea5e9;
-            --border: #30363d;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Rincón de las Esquinas | Tecnología, Linux y Desarrollo Web</title>
+  <meta name="description" content="Guías prácticas de desarrollo web, administración Linux, automatización en terminal y herramientas de código abierto por José Martínez Hernández.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4809794293273549"
+       crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg-color: #0b0f19;
+      --card-bg: #131c2e;
+      --card-alt: #182338;
+      --text-main: #f0f6fc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --border: #26334d;
+    }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-            scroll-behavior: smooth;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background-color: rgba(19, 28, 46, 0.95);
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 20px;
-            box-sizing: border-box;
-            z-index: 1000;
-        }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
 
-        .logo {
-            font-weight: bold;
-            color: var(--accent);
-        }
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(11, 15, 25, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      z-index: 1000;
+    }
 
-        .nav-links a {
-            color: var(--text-main);
-            text-decoration: none;
-            margin-left: 15px;
-            font-size: 0.95rem;
-        }
+    .logo {
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 1rem;
+    }
 
-        .grid-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            padding: 20px;
-            max-width: 800px;
-            margin: 90px auto 20px auto;
-        }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
 
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 24px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
 
-        .card h2 {
-            margin-top: 0;
-            color: var(--accent);
-            font-size: 1.4rem;
-        }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
 
-        .btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: #0b0f19;
-            padding: 10px 18px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-            margin-top: 12px;
-        }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 88px 18px 40px;
+    }
 
-        .btn:hover {
-            background-color: var(--accent-hover);
-        }
+    .hero {
+      background: linear-gradient(145deg, #131c2e 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
 
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-    </style>
+    .badge {
+      display: inline-block;
+      background-color: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.8rem;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #0b0f19;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: transparent;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      margin: 34px 0 16px;
+      color: var(--text-main);
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .meta {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    article.post {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    article.post h3 {
+      margin: 0 0 8px;
+      color: var(--text-main);
+      font-size: 1.25rem;
+    }
+
+    article.post p {
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    article.post ul {
+      color: var(--text-muted);
+      padding-left: 20px;
+      margin: 0 0 12px;
+    }
+
+    code {
+      background-color: #0b0f19;
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 44px;
+      padding: 26px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Barra de Navegación Fija -->
-    <nav>
-        <div class="logo">🚀 El Rincón de las Esquinas</div>
-        <div class="nav-links">
-            <a href="#inicio">Inicio</a><a
- href="https://rincondeesquinas.blogspot.com" target="_blank">Blog</a>
+  <nav>
+    <a href="#inicio" class="logo">El Rincón de las Esquinas</a>
+    <div class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#articulos">Guías y Blog</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#privacidad">Privacidad</a>
+    </div>
+  </nav>
 
-            <a href="#contacto">Contacto</a>
-        </div>
-    </nav>
+  <main class="container" id="inicio">
+    <section class="hero">
+      <span class="badge">Tecnología • Linux • Desarrollo Web</span>
+      <h1>Bienvenido a El Rincón de las Esquinas</h1>
+      <p>
+        Un espacio técnico creado por <strong>José Martínez Hernández</strong> dedicado a compartir guías prácticas de desarrollo web, administración de servidores Linux, flujos de trabajo en terminal y herramientas de código abierto.
+      </p>
+      <div class="btn-group">
+        <a href="#articulos" class="btn">Explorar guías</a>
+        <a href="https://github.com/thinocorp22" target="_blank" rel="noopener" class="btn btn-outline">Repositorios en GitHub</a>
+      </div>
+    </section>
 
-    <!-- Contenedor de Bloques -->
-    <main class="grid-container">
+    <h2 class="section-title" id="articulos">Guías y Artículos Técnicos</h2>
 
-        <div id="inicio" class="card">
-            <h2>Bienvenido a la Esquina Digital</h2>
-            <p>Un espacio dedicado al desarrollo web, Linux, tecnología y aprendizaje continuo.</p>
-        </div>
+    <article class="post">
+      <span class="meta">Publicación técnica • Infraestructura y Web</span>
+      <h3>Cómo configurar un dominio personalizado con HTTPS gratuito en GitHub Pages</h3>
+      <p>
+        Publicar un sitio estático profesional no requiere servidores costosos. Al combinar un repositorio en GitHub Pages con registros DNS correctamente configurados, puedes servir tu proyecto bajo tu propio dominio con certificado TLS emitido automáticamente.
+      </p>
+      <ul>
+        <li><strong>Registros A en el dominio raíz:</strong> Apunta el registro <code>@</code> hacia las cuatro direcciones IP oficiales de GitHub Pages (<code>185.199.108.153</code> a <code>185.199.111.153</code>) para asegurar alta disponibilidad.</li>
+        <li><strong>Subdominio www:</strong> Configura un registro <code>CNAME</code> apuntando a tu subdominio <code>usuario.github.io</code> para redirigir el tráfico de forma uniforme.</li>
+        <li><strong>Activación de HTTPS:</strong> Una vez propagados los DNS, habilita la opción <em>Enforce HTTPS</em> desde la pestaña Pages del repositorio para cifrar todas las conexiones.</li>
+      </ul>
+      <p>
+        Esta arquitectura reduce la superficie de ataque, elimina el mantenimiento de servidores tradicionales y garantiza tiempos de carga rápidos desde cualquier ubicación.
+      </p>
+    </article>
 
-        <div class="card">
-            <h2>📌 Sobre este proyecto</h2>
-            <p>Aquí compartimos herramientas de automatización, guías y el camino en el mundo del software.</p>
-        </div>
+    <article class="post">
+      <span class="meta">Publicación técnica • Correo Electrónico y Seguridad DNS</span>
+      <h3>Autenticación de correo con SPF, DKIM y DMARC para dominios propios</h3>
+      <p>
+        Cuando utilizas un correo profesional con dominio propio, los proveedores como Gmail y Outlook verifican la identidad del remitente antes de entregar el mensaje en la bandeja principal. Sin registros DNS de autenticación, los correos legítimos suelen terminar en spam.
+      </p>
+      <ul>
+        <li><strong>SPF (Sender Policy Framework):</strong> Define mediante un registro <code>TXT</code> qué servidores tienen autorización para enviar correos en nombre de tu dominio.</li>
+        <li><strong>DKIM (DomainKeys Identified Mail):</strong> Añade una firma criptográfica en las cabeceras de cada mensaje usando una clave pública publicada en tu zona DNS.</li>
+        <li><strong>DMARC:</strong> Indica a los servidores receptores cómo actuar si fallan las validaciones SPF o DKIM y permite recibir reportes de seguridad.</li>
+      </ul>
+    </article>
 
-        <div id="contacto" class="card">
-            <h2>📬 Enlaces y Comunidad</h2>
-            <p>Visita nuestros repositorios oficiales en GitHub.</p>
-            <a href="https://github.com/thinocorp22" target="_blank" class="btn">Ver GitHub</a>
-        </div>
+    <article class="post">
+      <span class="meta">Publicación técnica • Productividad en Terminal</span>
+      <h3>Flujo de trabajo moderno con Git, SSH y entornos Linux portátiles</h3>
+      <p>
+        Trabajar directamente desde la línea de comandos permite automatizar despliegues, auditar cambios con precisión y administrar proyectos desde cualquier dispositivo mediante llaves SSH y contenedores ligeros.
+      </p>
+      <p>
+        Mantener repositorios limpios, versionar cada cambio con mensajes descriptivos y separar configuraciones sensibles en variables de entorno son hábitos esenciales para cualquier desarrollador.
+      </p>
+    </article>
 
-    </main>
+    <h2 class="section-title" id="proyectos">Proyectos y Recursos Abiertos</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Herramientas de Seguridad y Criptografía</h3>
+        <p>
+          Utilidades en CLI y utilidades educativas orientadas a buenas prácticas de cifrado, verificación de integridad y automatización en entornos Linux.
+        </p>
+        <a href="https://github.com/thinocorp22" target="_blank" rel="noopener" class="btn btn-outline">Ver en GitHub</a>
+      </div>
+      <div class="card">
+        <h3>Scripts de Automatización Linux</h3>
+        <p>
+          Colección de scripts para administración de sistemas, respaldo de configuraciones y despliegue rápido de entornos de desarrollo.
+        </p>
+        <a href="https://github.com/thinocorp22" target="_blank" rel="noopener" class="btn btn-outline">Explorar código</a>
+      </div>
+    </div>
 
-    <footer>
-        <p>&copy; 2026 - Creado con pasión por la tecnología.</p>
-    </footer>
+    <h2 class="section-title" id="contacto">Sobre el Proyecto y Contacto</h2>
+    <div class="card">
+      <h3>Contacto directo</h3>
+      <p>
+        <strong>El Rincón de las Esquinas</strong> es una iniciativa independiente enfocada en documentación técnica accesible en español sobre desarrollo web, administración Linux y arquitectura de red.
+      </p>
+      <p>
+        Si tienes consultas técnicas, sugerencias de temas o propuestas de colaboración, puedes escribir directamente a:
+        <br><strong>Correo:</strong> <a href="mailto:contacto1@thinocorp.com" style="color: var(--accent);">contacto1@thinocorp.com</a>
+      </p>
+    </div>
+
+    <h2 class="section-title" id="privacidad">Política de Privacidad</h2>
+    <div class="card">
+      <h3>Uso de datos y cookies</h3>
+      <p>
+        En <strong>thinocorp.com</strong> respetamos la privacidad de nuestros visitantes. Este sitio no solicita registros obligatorios ni vende información personal a terceros.
+      </p>
+      <p>
+        Podemos utilizar servicios de terceros como Google AdSense para mostrar anuncios relevantes. Google y sus socios utilizan cookies para publicar anuncios basados en las visitas anteriores del usuario a este u otros sitios web. Puedes inhabilitar la publicidad personalizada desde la configuración de anuncios de Google.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 El Rincón de las Esquinas — Thinocorp. Todos los derechos reservados.</p>
+    <p>
+      <a href="#inicio">Inicio</a> •
+      <a href="#articulos">Guías</a> •
+      <a href="#contacto">Contacto</a> •
+      <a href="#privacidad">Política de Privacidad</a>
+    </p>
+  </footer>
 
 </body>
 </html>
-
