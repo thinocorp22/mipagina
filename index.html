@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El Rincón de las Esquinas | Tecnología, Linux y Desarrollo Web</title>
-  <meta name="description" content="Guías prácticas de desarrollo web, administración Linux, automatización en terminal y herramientas de código abierto por José Martínez Hernández.">
+  <title>DARIEL BY thinocorp | Tecnología, Desarrollo Web y Linux</title>
+  <meta name="description" content="DARIEL BY thinocorp: blog técnico sobre desarrollo web, servidores Linux, seguridad DNS, automatización y herramientas digitales.">
   <link rel="icon" type="image/png" href="logo.png">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4809794293273549"
        crossorigin="anonymous"></script>
   <style>
     :root {
-      --bg-color: #0b0f19;
-      --card-bg: #131c2e;
-      --card-alt: #182338;
-      --text-main: #f0f6fc;
+      --bg-color: #090d16;
+      --surface: #111827;
+      --surface-hover: #172136;
+      --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-secondary: #818cf8;
       --accent-hover: #0ea5e9;
-      --border: #26334d;
+      --border: #1e293b;
     }
 
     * {
@@ -34,38 +35,54 @@
       scroll-behavior: smooth;
     }
 
+    /* Barra de navegación */
     nav {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      background-color: rgba(11, 15, 25, 0.92);
-      backdrop-filter: blur(8px);
+      background-color: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 20px;
+      padding: 14px 22px;
       z-index: 1000;
     }
 
-    .logo {
-      font-weight: 700;
-      color: var(--accent);
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
       text-decoration: none;
-      font-size: 1rem;
+    }
+
+    .brand-main {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
     }
 
     .nav-links {
       display: flex;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
     .nav-links a {
-      color: var(--text-main);
+      color: var(--text-muted);
       text-decoration: none;
       font-size: 0.9rem;
+      font-weight: 500;
       transition: color 0.2s;
     }
 
@@ -73,47 +90,58 @@
       color: var(--accent);
     }
 
+    /* Contenedor principal */
     .container {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 88px 18px 40px;
+      padding: 90px 18px 48px;
     }
 
+    /* Cabecera Editorial Hero */
     .hero {
-      background: linear-gradient(145deg, #131c2e 0%, #0f172a 100%);
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 55%),
+                  linear-gradient(145deg, #111827 0%, #0d1322 100%);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 32px 24px;
+      border-radius: 16px;
+      padding: 36px 26px;
       margin-bottom: 28px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
-    .badge {
+    .hero-tag {
       display: inline-block;
-      background-color: rgba(56, 189, 248, 0.14);
+      background-color: rgba(56, 189, 248, 0.12);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 10px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
     }
 
     .hero h1 {
       margin: 0 0 12px;
-      font-size: 1.8rem;
-      line-height: 1.25;
-      color: var(--text-main);
+      font-size: 2rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+      font-weight: 700;
     }
 
     .hero p {
-      margin: 0 0 20px;
+      margin: 0 0 22px;
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 1.02rem;
+      max-width: 680px;
     }
 
-    .btn-group {
+    .hero-actions {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
@@ -122,12 +150,14 @@
     .btn {
       display: inline-block;
       background-color: var(--accent);
-      color: #0b0f19;
-      font-weight: 600;
+      color: #090d16;
+      font-weight: 700;
       text-decoration: none;
       padding: 10px 18px;
       border-radius: 8px;
       font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
       transition: background-color 0.2s;
     }
 
@@ -135,97 +165,190 @@
       background-color: var(--accent-hover);
     }
 
-    .btn-outline {
+    .btn-ghost {
       background-color: transparent;
       color: var(--text-main);
       border: 1px solid var(--border);
     }
 
-    .btn-outline:hover {
+    .btn-ghost:hover {
       border-color: var(--accent);
       color: var(--accent);
       background-color: transparent;
     }
 
-    .section-title {
-      font-size: 1.35rem;
-      margin: 34px 0 16px;
-      color: var(--text-main);
-      border-left: 4px solid var(--accent);
-      padding-left: 12px;
+    /* Barra de filtros del blog */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 28px 0 20px;
     }
 
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background-color: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background-color: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Entradas del blog */
+    .section-heading {
+      font-size: 1.35rem;
+      margin: 36px 0 16px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .post-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .post-card:hover {
+      border-color: #334155;
+    }
+
+    .post-meta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .category-pill {
+      background-color: rgba(129, 140, 248, 0.15);
+      color: var(--accent-secondary);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+    }
+
+    .post-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .post-card p {
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+
+    .post-card ul {
+      color: var(--text-muted);
+      padding-left: 20px;
+      margin: 0 0 14px;
+    }
+
+    .post-more {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .post-more.open {
+      display: block;
+    }
+
+    .read-toggle {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .read-toggle:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      background-color: #090d16;
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.86rem;
+    }
+
+    /* Cuadrícula inferior */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 18px;
     }
 
-    .card {
-      background-color: var(--card-bg);
+    .info-card {
+      background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 22px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     }
 
-    .card h3 {
-      margin-top: 0;
-      margin-bottom: 10px;
+    .info-card h3 {
+      margin: 0 0 10px;
       color: var(--accent);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
     }
 
-    .card p {
+    .info-card p {
       margin: 0 0 12px;
       color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .meta {
-      font-size: 0.8rem;
-      color: #64748b;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    article.post {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 20px;
-    }
-
-    article.post h3 {
-      margin: 0 0 8px;
-      color: var(--text-main);
-      font-size: 1.25rem;
-    }
-
-    article.post p {
-      color: var(--text-muted);
-      margin: 0 0 12px;
-    }
-
-    article.post ul {
-      color: var(--text-muted);
-      padding-left: 20px;
-      margin: 0 0 12px;
-    }
-
-    code {
-      background-color: #0b0f19;
-      color: var(--accent);
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-size: 0.88rem;
+      font-size: 0.94rem;
     }
 
     footer {
       border-top: 1px solid var(--border);
-      margin-top: 44px;
-      padding: 26px 18px;
+      margin-top: 48px;
+      padding: 28px 18px;
       text-align: center;
       color: var(--text-muted);
       font-size: 0.88rem;
@@ -241,10 +364,13 @@
 <body>
 
   <nav>
-    <a href="#inicio" class="logo">El Rincón de las Esquinas</a>
+    <a href="#inicio" class="brand">
+      <span class="brand-main">DARIEL</span>
+      <span class="brand-sub">BY thinocorp</span>
+    </a>
     <div class="nav-links">
       <a href="#inicio">Inicio</a>
-      <a href="#articulos">Guías y Blog</a>
+      <a href="#blog">Artículos</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#contacto">Contacto</a>
       <a href="#privacidad">Privacidad</a>
@@ -253,110 +379,184 @@
 
   <main class="container" id="inicio">
     <section class="hero">
-      <span class="badge">Tecnología • Linux • Desarrollo Web</span>
-      <h1>Bienvenido a El Rincón de las Esquinas</h1>
+      <span class="hero-tag">Publicación Oficial • Thinocorp</span>
+      <h1>DARIEL <span>BY thinocorp</span></h1>
       <p>
-        Un espacio técnico creado por <strong>José Martínez Hernández</strong> dedicado a compartir guías prácticas de desarrollo web, administración de servidores Linux, flujos de trabajo en terminal y herramientas de código abierto.
+        Bitácora digital sobre ingeniería web, infraestructura en la nube, administración Linux, ciberseguridad práctica y automatización. Artículos claros, probados en entornos reales y pensados para construir proyectos sólidos desde cero.
       </p>
-      <div class="btn-group">
-        <a href="#articulos" class="btn">Explorar guías</a>
-        <a href="https://github.com/thinocorp22" target="_blank" rel="noopener" class="btn btn-outline">Repositorios en GitHub</a>
+      <div class="hero-actions">
+        <a href="#blog" class="btn">Leer artículos</a>
+        <a href="https://github.com/thinocorp22" target="_blank" rel="noopener" class="btn btn-ghost">GitHub de Thinocorp</a>
       </div>
     </section>
 
-    <h2 class="section-title" id="articulos">Guías y Artículos Técnicos</h2>
+    <div class="filter-bar" id="blog">
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="web">Desarrollo Web</button>
+        <button class="filter-btn" data-filter="seguridad">Seguridad &amp; DNS</button>
+        <button class="filter-btn" data-filter="linux">Linux &amp; Terminal</button>
+      </div>
+      <input type="search" id="searchInput" class="search-input" placeholder="Buscar en el blog...">
+    </div>
 
-    <article class="post">
-      <span class="meta">Publicación técnica • Infraestructura y Web</span>
-      <h3>Cómo configurar un dominio personalizado con HTTPS gratuito en GitHub Pages</h3>
+    <!-- Artículo 1 -->
+    <article class="post-card" data-category="web">
+      <div class="post-meta">
+        <span class="category-pill">Desarrollo Web</span>
+        <span>Diciembre 2026</span>
+        <span>• 4 min de lectura</span>
+      </div>
+      <h2>Despliegue de sitios estáticos con dominio propio y HTTPS gratuito en GitHub Pages</h2>
       <p>
-        Publicar un sitio estático profesional no requiere servidores costosos. Al combinar un repositorio en GitHub Pages con registros DNS correctamente configurados, puedes servir tu proyecto bajo tu propio dominio con certificado TLS emitido automáticamente.
+        Alojar un proyecto web moderno no exige contratar servidores complejos desde el primer día. Con GitHub Pages y una configuración DNS limpia puedes publicar un sitio rápido, seguro y con renovación automática de certificados TLS.
       </p>
-      <ul>
-        <li><strong>Registros A en el dominio raíz:</strong> Apunta el registro <code>@</code> hacia las cuatro direcciones IP oficiales de GitHub Pages (<code>185.199.108.153</code> a <code>185.199.111.153</code>) para asegurar alta disponibilidad.</li>
-        <li><strong>Subdominio www:</strong> Configura un registro <code>CNAME</code> apuntando a tu subdominio <code>usuario.github.io</code> para redirigir el tráfico de forma uniforme.</li>
-        <li><strong>Activación de HTTPS:</strong> Una vez propagados los DNS, habilita la opción <em>Enforce HTTPS</em> desde la pestaña Pages del repositorio para cifrar todas las conexiones.</li>
-      </ul>
-      <p>
-        Esta arquitectura reduce la superficie de ataque, elimina el mantenimiento de servidores tradicionales y garantiza tiempos de carga rápidos desde cualquier ubicación.
-      </p>
+      <div class="post-more" id="more-1">
+        <ul>
+          <li><strong>Configuración de registros A:</strong> Vincula el dominio raíz (<code>@</code>) con las cuatro direcciones IP oficiales de GitHub Pages (<code>185.199.108.153</code> a <code>185.199.111.153</code>) para asegurar redundancia.</li>
+          <li><strong>Subdominio www mediante CNAME:</strong> Apunta <code>www</code> hacia <code>thinocorp22.github.io</code> para evitar enlaces duplicados y centralizar el tráfico.</li>
+          <li><strong>Cifrado obligatorio:</strong> Activa <em>Enforce HTTPS</em> en la sección Pages del repositorio una vez validado el dominio para proteger la navegación de todos los lectores.</li>
+        </ul>
+        <p>
+          Esta arquitectura elimina costos fijos innecesarios y mantiene tiempos de respuesta bajos tanto en dispositivos móviles como en escritorio.
+        </p>
+      </div>
+      <button class="read-toggle" onclick="togglePost('more-1', this)">Leer artículo completo ↓</button>
     </article>
 
-    <article class="post">
-      <span class="meta">Publicación técnica • Correo Electrónico y Seguridad DNS</span>
-      <h3>Autenticación de correo con SPF, DKIM y DMARC para dominios propios</h3>
+    <!-- Artículo 2 -->
+    <article class="post-card" data-category="seguridad">
+      <div class="post-meta">
+        <span class="category-pill">Seguridad &amp; DNS</span>
+        <span>Diciembre 2026</span>
+        <span>• 5 min de lectura</span>
+      </div>
+      <h2>Cómo blindar el correo de tu dominio con SPF, DKIM y DMARC</h2>
       <p>
-        Cuando utilizas un correo profesional con dominio propio, los proveedores como Gmail y Outlook verifican la identidad del remitente antes de entregar el mensaje en la bandeja principal. Sin registros DNS de autenticación, los correos legítimos suelen terminar en spam.
+        Tener un correo corporativo como <code>contacto1@thinocorp.com</code> mejora la credibilidad de cualquier proyecto, pero sin autenticación DNS los servidores de destino pueden filtrar los mensajes como correo no deseado.
       </p>
-      <ul>
-        <li><strong>SPF (Sender Policy Framework):</strong> Define mediante un registro <code>TXT</code> qué servidores tienen autorización para enviar correos en nombre de tu dominio.</li>
-        <li><strong>DKIM (DomainKeys Identified Mail):</strong> Añade una firma criptográfica en las cabeceras de cada mensaje usando una clave pública publicada en tu zona DNS.</li>
-        <li><strong>DMARC:</strong> Indica a los servidores receptores cómo actuar si fallan las validaciones SPF o DKIM y permite recibir reportes de seguridad.</li>
-      </ul>
+      <div class="post-more" id="more-2">
+        <ul>
+          <li><strong>Registro SPF:</strong> Autoriza explícitamente los servidores que pueden enviar correos en nombre de tu dominio mediante un registro <code>TXT</code>.</li>
+          <li><strong>Firma DKIM:</strong> Incorpora una firma criptográfica verificable en cada mensaje saliente para demostrar que el contenido no fue alterado en tránsito.</li>
+          <li><strong>Política DMARC:</strong> Define qué ocurre cuando un correo falla la verificación SPF o DKIM y protege tu marca frente a suplantaciones de identidad.</li>
+        </ul>
+        <p>
+          Implementar estos tres pilares mejora de forma inmediata la entregabilidad hacia bandejas de entrada como Gmail y Outlook.
+        </p>
+      </div>
+      <button class="read-toggle" onclick="togglePost('more-2', this)">Leer artículo completo ↓</button>
     </article>
 
-    <article class="post">
-      <span class="meta">Publicación técnica • Productividad en Terminal</span>
-      <h3>Flujo de trabajo moderno con Git, SSH y entornos Linux portátiles</h3>
+    <!-- Artículo 3 -->
+    <article class="post-card" data-category="linux">
+      <div class="post-meta">
+        <span class="category-pill">Linux &amp; Terminal</span>
+        <span>Diciembre 2026</span>
+        <span>• 4 min de lectura</span>
+      </div>
+      <h2>Automatización y flujo de trabajo con Git, SSH y entornos Linux móviles</h2>
       <p>
-        Trabajar directamente desde la línea de comandos permite automatizar despliegues, auditar cambios con precisión y administrar proyectos desde cualquier dispositivo mediante llaves SSH y contenedores ligeros.
+        Hoy es posible administrar repositorios, revisar servidores y publicar cambios en producción directamente desde un entorno Linux ligero en Android o en la nube sin perder control ni seguridad.
       </p>
-      <p>
-        Mantener repositorios limpios, versionar cada cambio con mensajes descriptivos y separar configuraciones sensibles en variables de entorno son hábitos esenciales para cualquier desarrollador.
-      </p>
+      <div class="post-more" id="more-3">
+        <ul>
+          <li><strong>Autenticación con llaves SSH:</strong> Sustituye contraseñas repetitivas por pares de llaves criptográficas dedicadas para cada plataforma.</li>
+          <li><strong>Historial limpio en Git:</strong> Realiza commits atómicos con descripciones claras para auditar fácilmente cada mejora en tu código.</li>
+          <li><strong>Scripts reutilizables:</strong> Automatiza copias de seguridad, validaciones de archivos y tareas repetitivas mediante pequeños scripts en Bash o Python.</li>
+        </ul>
+        <p>
+          La combinación de terminal, control de versiones y despliegue continuo convierte cualquier dispositivo en una estación de trabajo completa.
+        </p>
+      </div>
+      <button class="read-toggle" onclick="togglePost('more-3', this)">Leer artículo completo ↓</button>
     </article>
 
-    <h2 class="section-title" id="proyectos">Proyectos y Recursos Abiertos</h2>
+    <h2 class="section-heading" id="proyectos">Proyectos y Ecosistema Thinocorp</h2>
     <div class="grid-2">
-      <div class="card">
-        <h3>Herramientas de Seguridad y Criptografía</h3>
+      <div class="info-card">
+        <h3>Herramientas de Seguridad y CLI</h3>
         <p>
-          Utilidades en CLI y utilidades educativas orientadas a buenas prácticas de cifrado, verificación de integridad y automatización en entornos Linux.
+          Desarrollo de utilidades de línea de comandos, scripts de administración Linux y herramientas prácticas enfocadas en privacidad y productividad.
         </p>
-        <a href="https://github.com/thinocorp22" target="_blank" rel="noopener" class="btn btn-outline">Ver en GitHub</a>
+        <a href="https://github.com/thinocorp22" target="_blank" rel="noopener" class="btn btn-ghost">Explorar repositorios</a>
       </div>
-      <div class="card">
-        <h3>Scripts de Automatización Linux</h3>
+      <div class="info-card">
+        <h3>Infraestructura Web &amp; Dominios</h3>
         <p>
-          Colección de scripts para administración de sistemas, respaldo de configuraciones y despliegue rápido de entornos de desarrollo.
+          Documentación aplicada sobre arquitectura de sitios estáticos, optimización SEO técnico, gestión DNS y monetización responsable.
         </p>
-        <a href="https://github.com/thinocorp22" target="_blank" rel="noopener" class="btn btn-outline">Explorar código</a>
+        <a href="#contacto" class="btn btn-ghost">Proponer un tema</a>
       </div>
     </div>
 
-    <h2 class="section-title" id="contacto">Sobre el Proyecto y Contacto</h2>
-    <div class="card">
-      <h3>Contacto directo</h3>
+    <h2 class="section-heading" id="contacto">Sobre DARIEL BY thinocorp y Contacto</h2>
+    <div class="info-card">
+      <h3>Editorial y Contacto Directo</h3>
       <p>
-        <strong>El Rincón de las Esquinas</strong> es una iniciativa independiente enfocada en documentación técnica accesible en español sobre desarrollo web, administración Linux y arquitectura de red.
+        <strong>DARIEL BY thinocorp</strong> es una publicación tecnológica creada y editada por <strong>José Martínez Hernández</strong>, dedicada a compartir conocimiento técnico accesible en español sobre desarrollo web, sistemas Linux y seguridad digital.
       </p>
       <p>
-        Si tienes consultas técnicas, sugerencias de temas o propuestas de colaboración, puedes escribir directamente a:
-        <br><strong>Correo:</strong> <a href="mailto:contacto1@thinocorp.com" style="color: var(--accent);">contacto1@thinocorp.com</a>
+        Para consultas técnicas, colaboraciones o comentarios sobre los artículos publicados:
+        <br><strong>Correo oficial:</strong> <a href="mailto:contacto1@thinocorp.com" style="color: var(--accent);">contacto1@thinocorp.com</a>
       </p>
     </div>
 
-    <h2 class="section-title" id="privacidad">Política de Privacidad</h2>
-    <div class="card">
-      <h3>Uso de datos y cookies</h3>
+    <h2 class="section-heading" id="privacidad">Política de Privacidad</h2>
+    <div class="info-card">
+      <h3>Transparencia, Cookies y Publicidad</h3>
       <p>
-        En <strong>thinocorp.com</strong> respetamos la privacidad de nuestros visitantes. Este sitio no solicita registros obligatorios ni vende información personal a terceros.
+        En <strong>DARIEL BY thinocorp</strong> (<code>thinocorp.com</code>) respetamos la privacidad de quienes nos leen. No exigimos registro para acceder al contenido editorial ni comercializamos datos personales de los visitantes.
       </p>
       <p>
-        Podemos utilizar servicios de terceros como Google AdSense para mostrar anuncios relevantes. Google y sus socios utilizan cookies para publicar anuncios basados en las visitas anteriores del usuario a este u otros sitios web. Puedes inhabilitar la publicidad personalizada desde la configuración de anuncios de Google.
+        Este sitio puede mostrar anuncios gestionados por terceros, incluido Google AdSense. Google y sus socios pueden utilizar cookies para ofrecer anuncios relevantes según las visitas previas del usuario a este u otros sitios web. Puedes gestionar o desactivar la publicidad personalizada en cualquier momento desde la configuración de anuncios de Google.
       </p>
     </div>
   </main>
 
   <footer>
-    <p>© 2026 El Rincón de las Esquinas — Thinocorp. Todos los derechos reservados.</p>
+    <p>© 2026 <strong>DARIEL BY thinocorp</strong> — Todos los derechos reservados.</p>
     <p>
       <a href="#inicio">Inicio</a> •
-      <a href="#articulos">Guías</a> •
+      <a href="#blog">Artículos</a> •
+      <a href="#proyectos">Proyectos</a> •
       <a href="#contacto">Contacto</a> •
       <a href="#privacidad">Política de Privacidad</a>
     </p>
   </footer>
+
+  <script>
+    function togglePost(id, btn) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.toggle('open');
+      btn.textContent = isOpen ? 'Mostrar menos ↑' : 'Leer artículo completo ↓';
+    }
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const posts = document.querySelectorAll('.post-card');
+    const searchInput = document.getElementById('searchInput');
+    let currentFilter = 'all';
+
+    function applyFilters() {
+      const query = searchInput.value.toLowerCase().trim();
+      posts.forEach(post => {
+        const matchesCat = currentFilter === 'all' || post.dataset.category === currentFilter;
+        const matchesText = post.textContent.toLowerCase().includes(query);
+        post.style.display = (matchesCat && matchesText) ? 'block' : 'none';
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+  </script>
 
 </body>
 </html>
