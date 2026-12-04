@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DARIEL BY thinocorp | Tecnología, Desarrollo Web y Linux</title>
-  <meta name="description" content="DARIEL BY thinocorp: blog técnico sobre desarrollo web, servidores Linux, seguridad DNS, automatización y herramientas digitales.">
+  <title>DARIEL BY thinocorp | Tecnología, Desarrollo Web, Linux y Seguridad</title>
+  <meta name="description" content="DARIEL BY thinocorp: blog técnico sobre desarrollo web, servidores Linux, seguridad DNS, criptografía CLI y automatización.">
   <link rel="icon" type="image/png" href="logo.png">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4809794293273549"
        crossorigin="anonymous"></script>
@@ -12,7 +12,7 @@
     :root {
       --bg-color: #090d16;
       --surface: #111827;
-      --surface-hover: #172136;
+      --surface-alt: #162033;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
@@ -31,14 +31,26 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       margin: 0;
       padding: 0;
-      line-height: 1.7;
+      line-height: 1.72;
       scroll-behavior: smooth;
+    }
+
+    /* Barra de progreso de lectura */
+    #readingProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      z-index: 1100;
+      transition: width 0.1s ease-out;
     }
 
     /* Barra de navegación */
     nav {
       position: fixed;
-      top: 0;
+      top: 3px;
       left: 0;
       width: 100%;
       background-color: rgba(9, 13, 22, 0.92);
@@ -47,7 +59,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 22px;
+      padding: 13px 22px;
       z-index: 1000;
     }
 
@@ -74,14 +86,14 @@
 
     .nav-links {
       display: flex;
-      gap: 16px;
+      gap: 15px;
       flex-wrap: wrap;
     }
 
     .nav-links a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       transition: color 0.2s;
     }
@@ -94,12 +106,12 @@
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 90px 18px 48px;
+      padding: 92px 18px 48px;
     }
 
     /* Cabecera Editorial Hero */
     .hero {
-      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 55%),
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 55%),
                   linear-gradient(145deg, #111827 0%, #0d1322 100%);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -138,7 +150,23 @@
       margin: 0 0 22px;
       color: var(--text-muted);
       font-size: 1.02rem;
-      max-width: 680px;
+      max-width: 700px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-stats strong {
+      color: var(--text-main);
+      font-size: 0.95rem;
     }
 
     .hero-actions {
@@ -199,7 +227,7 @@
       border: 1px solid var(--border);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
@@ -230,7 +258,7 @@
     /* Entradas del blog */
     .section-heading {
       font-size: 1.35rem;
-      margin: 36px 0 16px;
+      margin: 38px 0 16px;
       padding-left: 12px;
       border-left: 4px solid var(--accent);
     }
@@ -288,8 +316,8 @@
 
     .post-more {
       display: none;
-      margin-top: 12px;
-      padding-top: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px dashed var(--border);
     }
 
@@ -316,7 +344,18 @@
       color: var(--accent);
       padding: 2px 6px;
       border-radius: 5px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
+    }
+
+    pre {
+      background-color: #070a12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      margin: 12px 0;
     }
 
     /* Cuadrícula inferior */
@@ -345,6 +384,17 @@
       font-size: 0.94rem;
     }
 
+    #emptyState {
+      display: none;
+      text-align: center;
+      padding: 28px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
     footer {
       border-top: 1px solid var(--border);
       margin-top: 48px;
@@ -362,6 +412,8 @@
   </style>
 </head>
 <body>
+
+  <div id="readingProgress"></div>
 
   <nav>
     <a href="#inicio" class="brand">
@@ -382,23 +434,31 @@
       <span class="hero-tag">Publicación Oficial • Thinocorp</span>
       <h1>DARIEL <span>BY thinocorp</span></h1>
       <p>
-        Bitácora digital sobre ingeniería web, infraestructura en la nube, administración Linux, ciberseguridad práctica y automatización. Artículos claros, probados en entornos reales y pensados para construir proyectos sólidos desde cero.
+        Bitácora digital sobre ingeniería web, infraestructura en la nube, administración Linux, ciberseguridad práctica y criptografía en línea de comandos. Guías técnicas claras, probadas en entornos reales y listas para implementar.
       </p>
+      <div class="hero-stats">
+        <div><strong>6 Guías</strong> técnicas completas</div>
+        <div><strong>4 Áreas</strong> de especialidad</div>
+        <div><strong>100% Práctico</strong> con ejemplos reales</div>
+      </div>
       <div class="hero-actions">
-        <a href="#blog" class="btn">Leer artículos</a>
+        <a href="#blog" class="btn">Explorar artículos</a>
         <a href="https://github.com/thinocorp22" target="_blank" rel="noopener" class="btn btn-ghost">GitHub de Thinocorp</a>
       </div>
     </section>
 
     <div class="filter-bar" id="blog">
       <div class="filter-tabs">
-        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn active" data-filter="all">Todos (6)</button>
         <button class="filter-btn" data-filter="web">Desarrollo Web</button>
         <button class="filter-btn" data-filter="seguridad">Seguridad &amp; DNS</button>
         <button class="filter-btn" data-filter="linux">Linux &amp; Terminal</button>
+        <button class="filter-btn" data-filter="cripto">Criptografía &amp; CLI</button>
       </div>
-      <input type="search" id="searchInput" class="search-input" placeholder="Buscar en el blog...">
+      <input type="search" id="searchInput" class="search-input" placeholder="Buscar guía o comando...">
     </div>
+
+    <div id="emptyState">No se encontraron artículos que coincidan con tu búsqueda. Prueba con otra palabra clave o selecciona "Todos".</div>
 
     <!-- Artículo 1 -->
     <article class="post-card" data-category="web">
@@ -418,7 +478,7 @@
           <li><strong>Cifrado obligatorio:</strong> Activa <em>Enforce HTTPS</em> en la sección Pages del repositorio una vez validado el dominio para proteger la navegación de todos los lectores.</li>
         </ul>
         <p>
-          Esta arquitectura elimina costos fijos innecesarios y mantiene tiempos de respuesta bajos tanto en dispositivos móviles como en escritorio.
+          Esta arquitectura reduce costos fijos y mantiene tiempos de respuesta bajos tanto en dispositivos móviles como en escritorio.
         </p>
       </div>
       <button class="read-toggle" onclick="togglePost('more-1', this)">Leer artículo completo ↓</button>
@@ -441,6 +501,7 @@
           <li><strong>Firma DKIM:</strong> Incorpora una firma criptográfica verificable en cada mensaje saliente para demostrar que el contenido no fue alterado en tránsito.</li>
           <li><strong>Política DMARC:</strong> Define qué ocurre cuando un correo falla la verificación SPF o DKIM y protege tu marca frente a suplantaciones de identidad.</li>
         </ul>
+        <pre>v=DMARC1; p=quarantine; rua=mailto:contacto1@thinocorp.com; pct=100</pre>
         <p>
           Implementar estos tres pilares mejora de forma inmediata la entregabilidad hacia bandejas de entrada como Gmail y Outlook.
         </p>
@@ -465,6 +526,7 @@
           <li><strong>Historial limpio en Git:</strong> Realiza commits atómicos con descripciones claras para auditar fácilmente cada mejora en tu código.</li>
           <li><strong>Scripts reutilizables:</strong> Automatiza copias de seguridad, validaciones de archivos y tareas repetitivas mediante pequeños scripts en Bash o Python.</li>
         </ul>
+        <pre>ssh-keygen -t ed25519 -C "contacto1@thinocorp.com"</pre>
         <p>
           La combinación de terminal, control de versiones y despliegue continuo convierte cualquier dispositivo en una estación de trabajo completa.
         </p>
@@ -472,91 +534,71 @@
       <button class="read-toggle" onclick="togglePost('more-3', this)">Leer artículo completo ↓</button>
     </article>
 
-    <h2 class="section-heading" id="proyectos">Proyectos y Ecosistema Thinocorp</h2>
-    <div class="grid-2">
-      <div class="info-card">
-        <h3>Herramientas de Seguridad y CLI</h3>
-        <p>
-          Desarrollo de utilidades de línea de comandos, scripts de administración Linux y herramientas prácticas enfocadas en privacidad y productividad.
-        </p>
-        <a href="https://github.com/thinocorp22" target="_blank" rel="noopener" class="btn btn-ghost">Explorar repositorios</a>
+    <!-- Artículo 4 -->
+    <article class="post-card" data-category="cripto">
+      <div class="post-meta">
+        <span class="category-pill">Criptografía &amp; CLI</span>
+        <span>Diciembre 2026</span>
+        <span>• 5 min de lectura</span>
       </div>
-      <div class="info-card">
-        <h3>Infraestructura Web &amp; Dominios</h3>
+      <h2>Verificación de integridad de archivos con SHA-256 y firmas digitales en terminal</h2>
+      <p>
+        Antes de ejecutar un script descargado o desplegar un paquete en producción, comprobar su huella criptográfica asegura que el archivo no haya sido modificado ni corrompido durante la transferencia.
+      </p>
+      <div class="post-more" id="more-4">
+        <ul>
+          <li><strong>Generación de sumas SHA-256:</strong> Crea un resumen único de cada archivo crítico para detectar cualquier cambio mínimo de un solo bit.</li>
+          <li><strong>Automatización en respaldos:</strong> Guarda los hashes junto a tus archivos comprimidos para validar futuras restauraciones.</li>
+        </ul>
+        <pre>sha256sum respaldo_config.tar.gz &gt; respaldo_config.sha256
+sha256sum -c respaldo_config.sha256</pre>
         <p>
-          Documentación aplicada sobre arquitectura de sitios estáticos, optimización SEO técnico, gestión DNS y monetización responsable.
+          Este hábito simple forma parte de las mejores prácticas de ingeniería de software y administración de sistemas seguros.
         </p>
-        <a href="#contacto" class="btn btn-ghost">Proponer un tema</a>
       </div>
-    </div>
+      <button class="read-toggle" onclick="togglePost('more-4', this)">Leer artículo completo ↓</button>
+    </article>
 
-    <h2 class="section-heading" id="contacto">Sobre DARIEL BY thinocorp y Contacto</h2>
-    <div class="info-card">
-      <h3>Editorial y Contacto Directo</h3>
+    <!-- Artículo 5 -->
+    <article class="post-card" data-category="web">
+      <div class="post-meta">
+        <span class="category-pill">Desarrollo Web</span>
+        <span>Diciembre 2026</span>
+        <span>• 4 min de lectura</span>
+      </div>
+      <h2>Optimización SEO técnico y rendimiento web en sitios sin frameworks pesados</h2>
       <p>
-        <strong>DARIEL BY thinocorp</strong> es una publicación tecnológica creada y editada por <strong>José Martínez Hernández</strong>, dedicada a compartir conocimiento técnico accesible en español sobre desarrollo web, sistemas Linux y seguridad digital.
+        Un sitio construido con HTML semántico, CSS moderno y JavaScript limpio logra puntuaciones máximas en velocidad de carga, accesibilidad y rastreo por motores de búsqueda sin depender de paquetes externos innecesarios.
       </p>
+      <div class="post-more" id="more-5">
+        <ul>
+          <li><strong>Estructura semántica clara:</strong> Utiliza etiquetas <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code> y jerarquías de encabezados coherentes.</li>
+          <li><strong>Metadatos y archivo ads.txt:</strong> Declara descripciones precisas en el encabezado y mantén accesible <code>/ads.txt</code> en la raíz del dominio.</li>
+          <li><strong>Diseño responsivo móvil primero:</strong> Asegura lectura cómoda sin desplazamiento horizontal en pantallas pequeñas.</li>
+        </ul>
+      </div>
+      <button class="read-toggle" onclick="togglePost('more-5', this)">Leer artículo completo ↓</button>
+    </article>
+
+    <!-- Artículo 6 -->
+    <article class="post-card" data-category="seguridad">
+      <div class="post-meta">
+        <span class="category-pill">Seguridad &amp; DNS</span>
+        <span>Diciembre 2026</span>
+        <span>• 4 min de lectura</span>
+      </div>
+      <h2>Buenas prácticas para proteger tus dominios y cuentas de desarrollador</h2>
       <p>
-        Para consultas técnicas, colaboraciones o comentarios sobre los artículos publicados:
-        <br><strong>Correo oficial:</strong> <a href="mailto:contacto1@thinocorp.com" style="color: var(--accent);">contacto1@thinocorp.com</a>
+        Un dominio propio es la identidad central de un proyecto digital. Proteger el acceso al registrador DNS y a los repositorios de código evita secuestros de subdominios y caídas inesperadas.
       </p>
-    </div>
+      <div class="post-more" id="more-6">
+        <ul>
+          <li><strong>Autenticación en dos pasos (2FA):</strong> Activa verificación por aplicación autenticadora o llave de seguridad tanto en tu registrador de dominios como en GitHub.</li>
+          <li><strong>Bloqueo de transferencia (Registrar Lock):</strong> Mantén activado el bloqueo de transferencia para impedir movimientos no autorizados del dominio.</li>
+          <li><strong>Revisión periódica de registros DNS:</strong> Elimina registros <code>A</code>, <code>CNAME</code> o <code>TXT</code> obsoletos que ya no apunten a servicios activos.</li>
+        </ul>
+      </div>
+      <button class="read-toggle" onclick="togglePost('more-6', this)">Leer artículo completo ↓</button>
+    </article>
 
-    <h2 class="section-heading" id="privacidad">Política de Privacidad</h2>
-    <div class="info-card">
-      <h3>Transparencia, Cookies y Publicidad</h3>
-      <p>
-        En <strong>DARIEL BY thinocorp</strong> (<code>thinocorp.com</code>) respetamos la privacidad de quienes nos leen. No exigimos registro para acceder al contenido editorial ni comercializamos datos personales de los visitantes.
-      </p>
-      <p>
-        Este sitio puede mostrar anuncios gestionados por terceros, incluido Google AdSense. Google y sus socios pueden utilizar cookies para ofrecer anuncios relevantes según las visitas previas del usuario a este u otros sitios web. Puedes gestionar o desactivar la publicidad personalizada en cualquier momento desde la configuración de anuncios de Google.
-      </p>
-    </div>
-  </main>
-
-  <footer>
-    <p>© 2026 <strong>DARIEL BY thinocorp</strong> — Todos los derechos reservados.</p>
-    <p>
-      <a href="#inicio">Inicio</a> •
-      <a href="#blog">Artículos</a> •
-      <a href="#proyectos">Proyectos</a> •
-      <a href="#contacto">Contacto</a> •
-      <a href="#privacidad">Política de Privacidad</a>
-    </p>
-  </footer>
-
-  <script>
-    function togglePost(id, btn) {
-      const el = document.getElementById(id);
-      const isOpen = el.classList.toggle('open');
-      btn.textContent = isOpen ? 'Mostrar menos ↑' : 'Leer artículo completo ↓';
-    }
-
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const posts = document.querySelectorAll('.post-card');
-    const searchInput = document.getElementById('searchInput');
-    let currentFilter = 'all';
-
-    function applyFilters() {
-      const query = searchInput.value.toLowerCase().trim();
-      posts.forEach(post => {
-        const matchesCat = currentFilter === 'all' || post.dataset.category === currentFilter;
-        const matchesText = post.textContent.toLowerCase().includes(query);
-        post.style.display = (matchesCat && matchesText) ? 'block' : 'none';
-      });
-    }
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.dataset.filter;
-        applyFilters();
-      });
-    });
-
-    searchInput.addEventListener('input', applyFilters);
-  </script>
-
-</body>
-</html>
+    <h2 class="section-heading" id="proy
