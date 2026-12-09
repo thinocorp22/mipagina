@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pwa-termux-github",
+    "titulo": "Cómo desplegar una PWA desde Termux en GitHub Pages",
+    "categoria": "Desarrollo Web",
+    "fecha": "2026-12-09",
+    "resumen": "Flujo completo desde Android usando Git, GitHub CLI y dominio personalizado con HTTPS.",
+    "contenido": "Publicar una aplicación web progresiva directamente desde Termux elimina la necesidad de una computadora de escritorio.\n\nAl mantener el manifest.webmanifest, los iconos y el Service Worker en la raíz del repositorio, GitHub Pages sirve la aplicación con certificado TLS automático y soporte offline."
+  },
+  {
+    "id": "hardening-ssh-linux",
+    "titulo": "Endurecimiento básico de servidores Linux y claves GPG",
+    "categoria": "Seguridad",
+    "fecha": "2026-12-07",
+    "resumen": "Buenas prácticas para proteger accesos remotos, firmar commits y auditar servicios.",
+    "contenido": "El uso de llaves criptográficas Ed25519 para SSH y firmas GPG en Git garantiza la integridad del código publicado.\n\nDeshabilitar el acceso por contraseña y limitar los puertos expuestos reduce drásticamente la superficie de ataque en entornos en la nube."
+  },
+  {
+    "id": "automatizacion-python-cli",
+    "titulo": "Automatización de flujos de trabajo en Android con Python",
+    "categoria": "Linux y CLI",
+    "fecha": "2026-12-04",
+    "resumen": "Construcción de herramientas de línea de comandos para gestionar plantillas y repositorios.",
+    "contenido": "Python en Termux permite orquestar plantillas de proyectos, generar archivos de configuración y sincronizar cambios hacia repositorios remotos mediante subprocesos controlados."
+  }
+]

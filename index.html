@@ -1,19 +1,54 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f172a">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon-192.png">
-  <title>DARIEL BY thinocorp</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DARIEL BY thinocorp | Tecnología, Desarrollo Web, Linux y Seguridad</title>
+  <meta name="description" content="DARIEL BY thinocorp: blog técnico sobre desarrollo web, servidores Linux, seguridad DNS, criptografía CLI y automatización." />
+  <meta name="theme-color" content="#0d1321" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main>
-    <h1>DARIEL BY thinocorp</h1>
-    <p>App móvil PWA gestionada desde dev-studio.</p>
+  <header class="topbar">
+    <div class="container">
+      <h1>DARIEL <span>BY thinocorp</span></h1>
+      <p class="subtitle">Tecnología, Desarrollo Web, Linux y Seguridad</p>
+      <nav id="categorias" class="nav-pills" aria-label="Secciones del blog">
+        <button class="pill active" data-cat="Todas">Todas</button>
+        <button class="pill" data-cat="Desarrollo Web">Desarrollo Web</button>
+        <button class="pill" data-cat="Linux y CLI">Linux y CLI</button>
+        <button class="pill" data-cat="Seguridad">Seguridad</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="vista-lista" class="grid-articulos" aria-live="polite"></section>
+
+    <article id="vista-detalle" class="articulo-completo oculto">
+      <button id="btn-volver" class="btn-secundario">&larr; Volver a los artículos</button>
+      <div class="meta-detalle">
+        <span id="detalle-categoria" class="badge"></span>
+        <time id="detalle-fecha"></time>
+      </div>
+      <h2 id="detalle-titulo"></h2>
+      <div id="detalle-cuerpo" class="cuerpo-texto"></div>
+    </article>
   </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Gestionado desde DEV STUDIO &bull; <a href="https://links.thinocorp.com">links.thinocorp.com</a></p>
+    </div>
+  </footer>
+
   <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
 </body>
 </html>
