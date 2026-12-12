@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dariel-v2';
+const CACHE_NAME = 'dariel-2026-12-12';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,10 @@ const ASSETS = [
   './articulos.json',
   './manifest.webmanifest',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './privacy-policy.html',
+  './terms.html',
+  './contacto.html'
 ];
 
 self.addEventListener('install', e => {
