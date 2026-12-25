@@ -7,11 +7,33 @@ const botonesCat = document.querySelectorAll('.pill');
 async function cargarBlog() {
   try {
     const resp = await fetch('./articulos.json');
-    todosLosArticulos = await resp.json();
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+
+    const datos = await resp.json();
+    if (!Array.isArray(datos)) throw new Error('Formato de artículos inválido');
+
+    todosLosArticulos = datos.filter(esArticuloValido);
     renderizarLista('Todas');
+
+    const coincidencia = /^#articulo=(.+)$/.exec(location.hash);
+    if (coincidencia) abrirArticulo(decodeURIComponent(coincidencia[1]));
   } catch (err) {
-    vistaLista.innerHTML = '<p>No se pudieron cargar los artículos en este momento.</p>';
+    vistaLista.replaceChildren();
+    const mensaje = document.createElement('p');
+    mensaje.textContent = 'No se pudieron cargar los artículos en este momento.';
+    mensaje.setAttribute('role', 'status');
+    vistaLista.appendChild(mensaje);
   }
+}
+
+function esArticuloValido(articulo) {
+  return articulo &&
+    typeof articulo.id === 'string' &&
+    typeof articulo.titulo === 'string' &&
+    typeof articulo.categoria === 'string' &&
+    typeof articulo.fecha === 'string' &&
+    typeof articulo.resumen === 'string' &&
+    typeof articulo.contenido === 'string';
 }
 
 function renderizarLista(categoria) {
@@ -22,16 +44,45 @@ function renderizarLista(categoria) {
     ? todosLosArticulos
     : todosLosArticulos.filter(art => art.categoria === categoria);
 
-  vistaLista.innerHTML = filtrados.map(art => `
-    <article class="tarjeta" onclick="abrirArticulo('${art.id}')">
-      <div class="tarjeta-meta">
-        <span class="badge">${art.categoria}</span>
-        <time>${art.fecha}</time>
-      </div>
-      <h2>${art.titulo}</h2>
-      <p>${art.resumen}</p>
-    </article>
-  `).join('');
+  vistaLista.replaceChildren();
+
+  if (!filtrados.length) {
+    const mensaje = document.createElement('p');
+    mensaje.textContent = 'No hay artículos en esta categoría.';
+    vistaLista.appendChild(mensaje);
+    return;
+  }
+
+  filtrados.forEach(art => {
+    const tarjeta = document.createElement('article');
+    tarjeta.className = 'tarjeta';
+
+    const meta = document.createElement('div');
+    meta.className = 'tarjeta-meta';
+
+    const categoriaTexto = document.createElement('span');
+    categoriaTexto.className = 'badge';
+    categoriaTexto.textContent = art.categoria;
+
+    const fecha = document.createElement('time');
+    fecha.dateTime = art.fecha;
+    fecha.textContent = art.fecha;
+
+    const titulo = document.createElement('h2');
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'tarjeta-boton';
+    boton.textContent = art.titulo;
+    boton.addEventListener('click', () => abrirArticulo(art.id));
+    titulo.appendChild(boton);
+
+    const resumen = document.createElement('p');
+    resumen.textContent = art.resumen;
+
+    meta.append(categoriaTexto, fecha);
+    tarjeta.append(meta, titulo, resumen);
+    vistaLista.appendChild(tarjeta);
+  });
 }
 
 function abrirArticulo(id) {
@@ -41,13 +92,18 @@ function abrirArticulo(id) {
   document.getElementById('detalle-categoria').textContent = art.categoria;
   document.getElementById('detalle-fecha').textContent = art.fecha;
   document.getElementById('detalle-titulo').textContent = art.titulo;
-  document.getElementById('detalle-cuerpo').innerHTML = art.contenido
-    .split('\n\n')
-    .map(parrafo => `<p>${parrafo}</p>`)
-    .join('');
+
+  const cuerpo = document.getElementById('detalle-cuerpo');
+  cuerpo.replaceChildren();
+  art.contenido.split(/\n{2,}/).forEach(texto => {
+    const parrafo = document.createElement('p');
+    parrafo.textContent = texto;
+    cuerpo.appendChild(parrafo);
+  });
 
   vistaLista.classList.add('oculto');
   vistaDetalle.classList.remove('oculto');
+  history.replaceState(null, '', `#articulo=${encodeURIComponent(art.id)}`);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -61,7 +117,16 @@ botonesCat.forEach(btn => {
 
 document.getElementById('btn-volver').addEventListener('click', () => {
   const activa = document.querySelector('.pill.active')?.dataset.cat || 'Todas';
+  history.replaceState(null, '', location.pathname);
   renderizarLista(activa);
 });
 
 cargarBlog();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // La aplicación sigue disponible sin soporte offline.
+    });
+  });
+}

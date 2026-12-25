@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dariel-2026-12-12';
+const CACHE_NAME = 'dariel-2026-12-25';
 const ASSETS = [
   './',
   './index.html',
@@ -28,7 +28,28 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+
+  const requestUrl = new URL(e.request.url);
+  if (requestUrl.origin !== self.location.origin) return;
+
   e.respondWith(
-    caches.match(e.request).then(cached => cached || fetch(e.request))
+    fetch(e.request)
+      .then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(e.request, copy));
+        }
+        return response;
+      })
+      .catch(async () => {
+        const cached = await caches.match(e.request);
+        return cached || (e.request.mode === 'navigate'
+          ? caches.match('./index.html')
+          : new Response('Recurso no disponible sin conexión.', {
+              status: 503,
+              headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+            }));
+      })
   );
 });

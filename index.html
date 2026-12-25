@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'none'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>DARIEL BY thinocorp | Tecnología, Desarrollo Web, Linux y Seguridad</title>
   <meta name="description" content="DARIEL BY thinocorp: blog técnico sobre desarrollo web, servidores Linux, seguridad DNS, criptografía CLI y automatización." />
-  <link rel="canonical" href="https://example.com/" />
   <meta name="theme-color" content="#0d1321" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icons/icon-192.png" />
   <link rel="stylesheet" href="style.css" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4809794293273549" crossorigin="anonymous"></script>
 </head>
 <body>
   <header class="topbar">
@@ -43,18 +43,10 @@
   <footer class="footer">
     <div class="container">
       <p>Gestionado desde DEV STUDIO &bull; <a href="https://links.thinocorp.com">links.thinocorp.com</a></p>
+      <p><a href="/privacy-policy.html">Política de Privacidad</a> | <a href="/terms.html">Términos y Condiciones</a> | <a href="/contacto.html">Acerca de y Contacto</a></p>
     </div>
   </footer>
 
   <script src="app.js"></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js');
-    }
-  </script>
-<footer>
-  <p><a href="/privacy-policy.html">Política de Privacidad</a> | <a href="/terms.html">Términos y Condiciones</a> | <a href="/contacto.html">Acerca de y Contacto</a></p>
-</footer>
-
 </body>
 </html>
